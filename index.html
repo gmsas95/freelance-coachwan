@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coach Wan Academy | Training Consultant & Business Coach</title>
+    <meta name="description" content="Coach Wan Academy - Training consultant, trainer, business coach dan halal coach untuk program keusahawanan di Malaysia.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a5f3c;
+            --primary-light: #2d8a5e;
+            --primary-dark: #0f3d26;
+            --accent: #c9a227;
+            --accent-light: #e8d5a3;
+            --text: #1a1a1a;
+            --text-light: #4a4a4a;
+            --text-muted: #6b7280;
+            --bg: #ffffff;
+            --bg-light: #f8faf9;
+            --bg-warm: #faf8f5;
+            --border: #e5e7eb;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            box-shadow: var(--shadow);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        .mobile-menu-btn span {
+            display: block;
+            width: 25px;
+            height: 2px;
+            background: var(--text);
+            margin: 5px 0;
+            transition: all 0.3s ease;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, var(--bg-light) 0%, var(--bg-warm) 100%);
+            padding-top: 70px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 80%;
+            height: 200%;
+            background: radial-gradient(ellipse, rgba(26, 95, 60, 0.05) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-content {
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(26, 95, 60, 0.1);
+            color: var(--primary);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-badge::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--primary);
+            border-radius: 50%;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        .hero h1 .accent {
+            color: var(--primary);
+            display: block;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .hero-description {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            font-size: 1rem;
+            max-width: 500px;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 14px rgba(26, 95, 60, 0.4);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(26, 95, 60, 0.5);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .hero-image {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-image-wrapper {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .hero-image-wrapper img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .hero-image-badge {
+            position: absolute;
+            bottom: -20px;
+            left: -20px;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+            max-width: 250px;
+        }
+
+        .hero-image-badge .number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1;
+        }
+
+        .hero-image-badge .label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 6rem 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-label {
+            display: inline-block;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+
+        /* About Section */
+        .about {
+            background: var(--bg);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: -20px;
+            bottom: -20px;
+            border: 2px solid var(--primary);
+            border-radius: 20px;
+            z-index: -1;
+        }
+
+        .about-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--text);
+        }
+
+        .about-content p {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        .credentials {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .credential-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--bg-light);
+            border-radius: 12px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .credential-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .credential-text {
+            font-weight: 600;
+            color: var(--text);
+            font-size: 0.9rem;
+        }
+
+        /* Programs Section */
+        .programs {
+            background: var(--bg-light);
+        }
+
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .program-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        .program-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .program-image {
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .program-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .program-card:hover .program-image img {
+            transform: scale(1.05);
+        }
+
+        .program-content {
+            padding: 1.5rem;
+        }
+
+        .program-tag {
+            display: inline-block;
+            background: rgba(26, 95, 60, 0.1);
+            color: var(--primary);
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .program-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            color: var(--text);
+        }
+
+        .program-description {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Halal Section */
+        .halal {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+            color: white;
+        }
+
+        .halal .section-label,
+        .halal .section-title,
+        .halal .section-subtitle {
+            color: white;
+        }
+
+        .halal .section-subtitle {
+            opacity: 0.9;
+        }
+
+        .halal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .halal-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .halal-card:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .halal-card .program-image {
+            height: 200px;
+        }
+
+        .halal-card .program-content {
+            padding: 1.5rem;
+            color: white;
+        }
+
+        .halal-card .program-tag {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        .halal-card .program-title {
+            color: white;
+        }
+
+        .halal-card .program-description {
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        /* Achievements Section */
+        .achievements {
+            background: var(--bg-warm);
+        }
+
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .achievement-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: all 0.3s ease;
+            border-bottom: 4px solid transparent;
+        }
+
+        .achievement-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-bottom-color: var(--primary);
+        }
+
+        .achievement-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--bg-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .achievement-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            color: var(--text);
+        }
+
+        .achievement-description {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Stats */
+        .stats {
+            background: var(--primary);
+            padding: 4rem 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-item {
+            color: white;
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: var(--bg);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .contact-info h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-info > p {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .contact-items {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--bg-light);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .contact-details h4 {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .contact-details p,
+        .contact-details a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-details a:hover {
+            color: var(--primary);
+        }
+
+        .contact-form {
+            background: var(--bg-light);
+            padding: 2.5rem;
+            border-radius: 20px;
+        }
+
+        /* Clients Section */
+        .clients {
+            background: var(--bg-light);
+            padding: 4rem 0;
+        }
+
+        .clients-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .client-logo {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: center;
+            font-weight: 700;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100px;
+        }
+
+        .client-logo:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+            color: var(--primary);
+        }
+
+        /* Social Buttons */
+        .contact-socials {
+            background: var(--bg-light);
+            padding: 2.5rem;
+            border-radius: 20px;
+        }
+
+        .contact-socials h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+
+        .contact-socials > p {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .social-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .social-btn {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .social-btn:hover {
+            transform: translateX(5px);
+            filter: brightness(1.1);
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .social-btn.facebook {
+            background: #1877F2;
+        }
+
+        .social-btn.instagram {
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+        }
+
+        .social-btn.whatsapp {
+            background: #25D366;
+        }
+
+        .social-btn.tiktok {
+            background: #000000;
+        }
+
+        .social-btn.linkedin {
+            background: #0A66C2;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--text);
+            color: white;
+            padding: 3rem 0 2rem;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .footer-logo span {
+            color: var(--accent);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-content {
+                order: 2;
+            }
+
+            .hero-image {
+                order: 1;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-description {
+                margin: 0 auto 2rem;
+            }
+
+            .hero-cta {
+                justify-content: center;
+            }
+
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image::before {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .programs-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            section {
+                padding: 4rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">Coach <span>Wan</span></a>
+            <ul class="nav-links">
+                <li><a href="#home">Utama</a></li>
+                <li><a href="#about">Kenali</a></li>
+                <li><a href="#programs">Program</a></li>
+                <li><a href="#halal">Halal</a></li>
+                <li><a href="#contact">Hubungi</a></li>
+            </ul>
+            <button class="mobile-menu-btn" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">One Stop Solution Centre</div>
+                <h1>
+                    Training Consultant &
+                    <span class="accent">Business Coach</span>
+                </h1>
+                <p class="hero-subtitle">Halal Coach & Founder of Coach Wan Academy</p>
+                <p class="hero-description">
+                    Coach Wan Academy menyasarkan untuk membantu lebih ramai usahawan tempatan 
+                    meningkatkan keupayaan perniagaan dengan business coaching dan kursus keusahawanan.
+                </p>
+                <div class="hero-cta">
+                    <a href="#programs" class="btn btn-primary">Lihat Program</a>
+                    <a href="#contact" class="btn btn-secondary">Hubungi Kami</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-image-wrapper">
+                    <img src="images/coachwan-profile.jpg" alt="Coach Wan - Training Consultant & Business Coach">
+                </div>
+                <div class="hero-image-badge">
+                    <div class="number">10,000+</div>
+                    <div class="label">Usahawan Dilatih</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image">
+                    <img src="images/coachwan-profile.jpg" alt="Coach Wan">
+                </div>
+                <div class="about-content">
+                    <span class="section-label">Kenali Coach Wan</span>
+                    <h2>Pengasas Coach Wan Academy</h2>
+                    <p>
+                        Coach Wan merupakan training consultant, trainer, business coach dan halal coach 
+                        untuk program keusahawanan. Beliau adalah Certified Master Trainer eUsahawan MDEC, 
+                        Certified HRDF Trainer dan pengasas kepada Coach Wan Academy.
+                    </p>
+                    <p>
+                        Telah melatih hampir 10,000 orang usahawan di seluruh Malaysia, dengan memberi 
+                        fokus kepada usahawan luar bandar terutamanya di Sarawak.
+                    </p>
+                    <p>
+                        Coach Wan juga memiliki Bachelor in Business Administration Hons (Marketing) dari 
+                        Universiti Teknologi MARA (UiTM) dan Diploma in Digital Entrepreneurship LRN UK Level 3.
+                    </p>
+                    <p>
+                        Coach Wan Training and Consultancy telah mendapat kelulusan pengiktirafan sebagai 
+                        Rakan Strategik, Malaysia International Halal Academy (MIHA) Jabatan Kemajuan Islam 
+                        Malaysia (JAKIM).
+                    </p>
+                    <div class="credentials">
+                        <div class="credential-item">
+                            <div class="credential-icon">&#9733;</div>
+                            <div class="credential-text">Certified Master Trainer eUsahawan MDEC</div>
+                        </div>
+                        <div class="credential-item">
+                            <div class="credential-icon">&#9733;</div>
+                            <div class="credential-text">Certified HRDF Trainer</div>
+                        </div>
+                        <div class="credential-item">
+                            <div class="credential-icon">&#9733;</div>
+                            <div class="credential-text">Certified Halal Professional (HPB JAKIM)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">10,000+</div>
+                    <div class="stat-label">Usahawan Dilatih</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Peningkatan Perniagaan</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">25+</div>
+                    <div class="stat-label">Premis Halal Diperakui</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">10+</div>
+                    <div class="stat-label">Tahun Pengalaman</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section class="programs" id="programs">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Program Keusahawanan</span>
+                <h2 class="section-title">Program Yang Ditawarkan</h2>
+                <p class="section-subtitle">
+                    Program dijalankan untuk membantu usahawan luar bandar meningkatkan 
+                    keupayaan perniagaan mereka.
+                </p>
+            </div>
+            <div class="programs-grid">
+                <div class="program-card">
+                    <div class="program-image">
+                        <img src="images/program1.jpg" alt="Kursus Keusahawanan Digital Kapit">
+                    </div>
+                    <div class="program-content">
+                        <span class="program-tag">Digital</span>
+                        <h3 class="program-title">Kursus Keusahawanan Digital</h3>
+                        <p class="program-description">
+                            Program dijalankan untuk membantu usahawan luar bandar seperti di Kapit Sarawak, 
+                            8 jam perjalanan dari Kuching Sarawak.
+                        </p>
+                    </div>
+                </div>
+                <div class="program-card">
+                    <div class="program-image">
+                        <img src="images/program2.jpg" alt="Kursus Asas Keusahawanan Digital Daro">
+                    </div>
+                    <div class="program-content">
+                        <span class="program-tag">Asas</span>
+                        <h3 class="program-title">Kursus Asas Keusahawanan Digital</h3>
+                        <p class="program-description">
+                            Program Asas Keusahawanan Digital dijalankan untuk membantu usahawan lokal 
+                            meningkatkan keupayaan perniagaan mereka.
+                        </p>
+                    </div>
+                </div>
+                <div class="program-card">
+                    <div class="program-image">
+                        <img src="images/program3.jpg" alt="Kursus Media Sosial">
+                    </div>
+                    <div class="program-content">
+                        <span class="program-tag">Media Sosial</span>
+                        <h3 class="program-title">Kursus Media Sosial</h3>
+                        <p class="program-description">
+                            Program penggunaan platform media sosial seperti FB, IG, Google Business Profile 
+                            dan Whatsapp Business.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Halal Programs Section -->
+    <section class="halal" id="halal">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Program Halal</span>
+                <h2 class="section-title">Pensijilan Halal & Konsultasi</h2>
+                <p class="section-subtitle">
+                    Program untuk membantu usahawan mendapatkan pendedahan dalam 
+                    mendapatkan pensijilan Halal JAKIM.
+                </p>
+            </div>
+            <div class="halal-grid">
+                <div class="halal-card">
+                    <div class="program-image">
+                        <img src="images/halal1.jpg" alt="Kursus Kesedaran Halal">
+                    </div>
+                    <div class="program-content">
+                        <span class="program-tag">Kesedaran</span>
+                        <h3 class="program-title">Kursus Kesedaran Halal</h3>
+                        <p class="program-description">
+                            Program Kursus Kesedaran Halal telah dijalankan dengan kehadiran hampir 
+                            40 orang peserta yang terdiri daripada pemilik 25 premis Medan Selera Zon Halal Lundu.
+                        </p>
+                    </div>
+                </div>
+                <div class="halal-card">
+                    <div class="program-image">
+                        <img src="images/halal2.jpg" alt="Pengurusan Makanan Sejuk Beku Halal">
+                    </div>
+                    <div class="program-content">
+                        <span class="program-tag">Pengurusan</span>
+                        <h3 class="program-title">Pengurusan Makanan Sejuk Beku Halal</h3>
+                        <p class="program-description">
+                            Program ini memberi ilmu praktikal bagaimana menghasilkan produk sejuk beku 
+                            dengan mematuhi keperluan pensijilan Halal, Homebased dan MeSTI KKM.
+                        </p>
+                    </div>
+                </div>
+                <div class="halal-card">
+                    <div class="program-image">
+                        <img src="images/halal3.jpg" alt="Peningkatan Perniagaan Melalui Pensijilan Halal">
+                    </div>
+                    <div class="program-content">
+                        <span class="program-tag">Peningkatan</span>
+                        <h3 class="program-title">Peningkatan Perniagaan Melalui Pensijilan Halal</h3>
+                        <p class="program-description">
+                            Program untuk meningkatkan potensi perniagaan pengusaha dengan memahami 
+                            keperluan dan persediaan mendapatkan pensijilan Halal dan MeSTI KKM.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section class="achievements">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Pencapaian</span>
+                <h2 class="section-title">Achievement Highlights</h2>
+            </div>
+            <div class="achievements-grid">
+                <div class="achievement-card">
+                    <div class="achievement-icon">&#127909;</div>
+                    <h3 class="achievement-title">Panel Program TVS</h3>
+                    <p class="achievement-description">
+                        Coach Wan telah dijemput sebagai panel program keusahawanan di rancangan 
+                        televisyen TVS iaitu Food Truck Boss.
+                    </p>
+                </div>
+                <div class="achievement-card">
+                    <div class="achievement-icon">&#127942;</div>
+                    <h3 class="achievement-title">Pengiktirafan MDEC</h3>
+                    <p class="achievement-description">
+                        MDEC telah memberi pengiktirafan kerana telah melahirkan Usahawan Sarawak 
+                        yang mencapai 100% peningkatan dalam perniagaan mereka.
+                    </p>
+                </div>
+                <div class="achievement-card">
+                    <div class="achievement-icon">&#129309;</div>
+                    <h3 class="achievement-title">Pendekatan Personal</h3>
+                    <p class="achievement-description">
+                        Telah membimbing hampir 10,000 orang Usahawan dengan pendekatan lokaliti 
+                        dan personalize kepada isu dan solusi.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Clients Section -->
+    <section class="clients" id="clients">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Rakan Kongsi</span>
+                <h2 class="section-title">Our Clients</h2>
+                <p class="section-subtitle">
+                    Dipercayai oleh pelbagai agensi dan organisasi di seluruh Malaysia.
+                </p>
+            </div>
+            <div class="clients-grid">
+                <div class="client-logo">MDEC</div>
+                <div class="client-logo">JAKIM</div>
+                <div class="client-logo">MIHA</div>
+                <div class="client-logo">JAIS</div>
+                <div class="client-logo">PERNAS</div>
+                <div class="client-logo">HRDF</div>
+                <div class="client-logo">TVS</div>
+                <div class="client-logo">HDC</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <span class="section-label">Hubungi Kami</span>
+                    <h2>Untuk Sebarang Pertanyaan</h2>
+                    <p>
+                        Untuk pertanyaan Kursus Keusahawanan, Keusahawanan Digital, 
+                        Pemasaran Digital, Kursus Halal dan Coaching untuk pensijilan halal.
+                    </p>
+                    <div class="contact-items">
+                        <div class="contact-item">
+                            <div class="contact-icon">&#128205;</div>
+                            <div class="contact-details">
+                                <h4>Alamat</h4>
+                                <p>Level 1, Lot 14182 Section 75, KTLD 7E Metrocity Commercial Precint, 93050 Kuching Sarawak</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">&#9993;</div>
+                            <div class="contact-details">
+                                <h4>Email</h4>
+                                <a href="mailto:coachwanacademy@gmail.com">coachwanacademy@gmail.com</a>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">&#128222;</div>
+                            <div class="contact-details">
+                                <h4>Telefon</h4>
+                                <a href="tel:+60138748677">+60 13-874 8677</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-socials">
+                    <h3>Ikuti Kami</h3>
+                    <p>Hubungi kami melalui saluran media sosial untuk maklumat terkini.</p>
+                    <div class="social-buttons">
+                        <a href="#" class="social-btn facebook">
+                            <span class="social-icon">f</span>
+                            <span>Facebook</span>
+                        </a>
+                        <a href="#" class="social-btn instagram">
+                            <span class="social-icon">&#128247;</span>
+                            <span>Instagram</span>
+                        </a>
+                        <a href="https://wa.me/60138748677" class="social-btn whatsapp" target="_blank">
+                            <span class="social-icon">&#128172;</span>
+                            <span>WhatsApp</span>
+                        </a>
+                        <a href="#" class="social-btn tiktok">
+                            <span class="social-icon">&#9835;</span>
+                            <span>TikTok</span>
+                        </a>
+                        <a href="#" class="social-btn linkedin">
+                            <span class="social-icon">in</span>
+                            <span>LinkedIn</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">Coach <span>Wan</span> Academy</div>
+                <ul class="footer-links">
+                    <li><a href="#home">Utama</a></li>
+                    <li><a href="#about">Kenali</a></li>
+                    <li><a href="#programs">Program</a></li>
+                    <li><a href="#contact">Hubungi</a></li>
+                </ul>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2025 Coach Wan Academy. Hak Cipta Terpelihara.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        const navbar = document.querySelector('.navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+        });
+    </script>
+</body>
+</html>
